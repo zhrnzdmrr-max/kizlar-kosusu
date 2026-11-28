@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Kızlar Koşusu — 2D Engel Atlama Oyunu</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="top-bar">
+      <div class="brand">
+        <span class="brand-badge">2D KOŞU</span>
+        <h1>Kızlar Koşusu</h1>
+      </div>
+      <div class="hud-stats">
+        <div class="stat-pill">
+          <span class="stat-label">SAHNE</span>
+          <span id="stageName" class="stat-value">Şehir Sokağı</span>
+        </div>
+        <div class="stat-pill">
+          <span class="stat-label">SKOR</span>
+          <span id="scoreValue" class="stat-value">0</span>
+        </div>
+        <div class="stat-pill">
+          <span class="stat-label">EN YÜKSEK</span>
+          <span id="bestValue" class="stat-value">0</span>
+        </div>
+        <button id="soundBtn" class="icon-btn" type="button" title="Sesi Aç/Kapat" aria-label="Sesi Aç veya Kapat">
+          🔊
+        </button>
+      </div>
+    </header>
+
+    <main class="stage-wrapper">
+      <canvas id="gameCanvas" width="960" height="500" aria-label="2D Engel Atlama Oyunu"></canvas>
+
+      <!-- Başlangıç ve Karakter Seçim Ekranı -->
+      <section id="menuOverlay" class="overlay visible" aria-label="Karakter Seçimi">
+        <div class="menu-card">
+          <div class="menu-header">
+            <h2>Karakterini Seç ve Koşuya Başla!</h2>
+            <p>Engellerin üstünden zıpla, yüksek engellerin altından eğil, içecekleri toplayıp rekor kır.</p>
+          </div>
+
+          <div id="characterGrid" class="character-grid" role="radiogroup" aria-label="Oyun Karakterleri">
+            <!-- JS ile doldurulur -->
+          </div>
+
+          <div class="controls-legend">
+            <span><kbd>Space</kbd> / <kbd>↑</kbd> / <kbd>W</kbd> Zıpla (x2 Çift Zıplama)</span>
+            <span><kbd>↓</kbd> / <kbd>S</kbd> Eğil / Kay</span>
+            <span><kbd>P</kbd> Duraklat</span>
+          </div>
+
+          <div class="menu-actions">
+            <button id="startBtn" class="primary-btn" type="button">Oyuna Başla</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Duraklatma Ekranı -->
+      <section id="pauseOverlay" class="overlay" aria-label="Oyun Duraklatıldı">
+        <div class="modal-card compact">
+          <h2>Oyun Duraklatıldı</h2>
+          <p>Hazır olduğunda kaldığın yerden devam et.</p>
+          <div class="modal-actions">
+            <button id="resumeBtn" class="primary-btn" type="button">Devam Et</button>
+            <button id="pauseMenuBtn" class="secondary-btn" type="button">Karakter Seç</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Oyun Bitti Ekranı -->
+      <section id="gameOverOverlay" class="overlay" aria-label="Oyun Bitti">
+        <div class="modal-card">
+          <div class="gameover-preview">
+            <canvas id="gameOverAvatar" width="96" height="126"></canvas>
+          </div>
+          <h2>Oyun Bitti!</h2>
+          <p id="gameOverSubtitle" class="subtitle">Harika bir koşuydu!</p>
+
+          <div class="result-grid">
+            <div class="result-box">
+              <span>Skorun</span>
+              <strong id="finalScore">0</strong>
+            </div>
+            <div class="result-box">
+              <span>En Yüksek</span>
+              <strong id="finalBest">0</strong>
+            </div>
+            <div class="result-box">
+              <span>Toplanan</span>
+              <strong id="finalCoins">0</strong>
+            </div>
+          </div>
+
+          <div class="modal-actions">
+            <button id="restartBtn" class="primary-btn" type="button">Tekrar Oyna</button>
+            <button id="changeCharBtn" class="secondary-btn" type="button">Karakter Değiştir</button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Dokunmatik / Ekran Kontrolleri -->
+    <footer class="touch-bar">
+      <button id="duckTouchBtn" class="touch-btn" type="button">⬇ Eğil / Kay</button>
+      <div class="tip-text">İpucu: Havada tekrar basarak çift zıplama yapabilirsin!</div>
+      <button id="jumpTouchBtn" class="touch-btn jump" type="button">⬆ Zıpla</button>
+    </footer>
+  </div>
+
+  <script src="sprites.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>
